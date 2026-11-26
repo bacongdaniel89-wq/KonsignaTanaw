@@ -10,10 +10,12 @@
 declare(strict_types=1);
 
 function load_config(): array {
-    $server = __DIR__ . '/../../config.php';
-    if (is_file($server)) return require $server;
     $local = __DIR__ . '/config.local.php';
-    if (is_file($local)) return require $local;
+
+    if (is_file($local)) {
+        return require $local;
+    }
+
     json_out(['error' => 'No database config. Copy api/config.local.example.php to api/config.local.php'], 500);
 }
 
