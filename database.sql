@@ -14,7 +14,7 @@ DROP TABLE IF EXISTS users;
 
 SET FOREIGN_KEY_CHECKS = 1;
 
--- 1. USERS: Login accounts and roles
+
 CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     full_name VARCHAR(100) NOT NULL,
@@ -24,7 +24,7 @@ CREATE TABLE users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 2. CONSIGNORS: Seller profiles
+
 CREATE TABLE consignors (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL UNIQUE,
@@ -35,7 +35,7 @@ CREATE TABLE consignors (
         ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 3. CONSIGNED ITEMS: Items received from sellers
+
 CREATE TABLE consigned_items (
     id INT AUTO_INCREMENT PRIMARY KEY,
     consignor_id INT NOT NULL,
@@ -51,7 +51,7 @@ CREATE TABLE consigned_items (
         ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 4. SALES: Sold items and calculated amounts
+
 CREATE TABLE sales (
     id INT AUTO_INCREMENT PRIMARY KEY,
     item_id INT NOT NULL UNIQUE,
@@ -67,7 +67,7 @@ CREATE TABLE sales (
         ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 5. PAYOUTS: Monthly seller payout records
+
 CREATE TABLE payouts (
     id INT AUTO_INCREMENT PRIMARY KEY,
     consignor_id INT NOT NULL,
@@ -83,14 +83,7 @@ CREATE TABLE payouts (
         ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- SAMPLE DATA
 
--- 1. Users
--- Demo accounts:
--- Admin: admin@konsignatanaw.com / admin@123
--- Juan: juan@example.com / seller@123
--- Maria: maria@example.com / seller@123
--- Pedro: pedro@example.com / seller@123
 
 INSERT INTO users (full_name, email, password_hash, role) VALUES
 ('Shop Administrator', 'admin@konsignatanaw.com',
@@ -102,38 +95,38 @@ INSERT INTO users (full_name, email, password_hash, role) VALUES
 ('Pedro Reyes', 'pedro@example.com',
 '$2y$12$Z1P0ot1FEbX4VkETOJdifecFiqgFNNC6Ff.MPW2cNGWFRpjq0y7Hu', 'consignor');
 
--- 2. Consignors
+
 INSERT INTO consignors (user_id, contact_number, commission_rate) VALUES
 (2, '09171234567', 10.00),
 (3, '09181234567', 15.00),
 (4, '09191234567', 10.00);
 
--- 3. Consigned Items
+
 INSERT INTO consigned_items
 (consignor_id, item_name, description, category, price, date_received, status)
 VALUES
--- PASS: Older than 60 days and still available
+
 (1, 'Vintage Jacket', 'Secondhand jacket', 'Clothing', 500.00, '2026-08-01', 'available'),
 
--- PASS: Sold item with corresponding sale
+
 (1, 'Denim Pants', 'Blue denim pants', 'Clothing', 400.00, '2026-11-10', 'sold'),
 
 (2, 'Table Lamp', 'Decorative lamp', 'Home', 350.00, '2026-11-15', 'sold'),
 
--- FAIL test for old-item rule: recent item, should NOT be flagged
+
 (2, 'Wall Clock', 'Wooden wall clock', 'Home', 600.00, '2026-11-20', 'available'),
 
--- PASS: Another old unsold item
+
 (3, 'Backpack', 'Black backpack', 'Accessories', 450.00, '2026-09-01', 'available');
 
--- 4. Sales
+
 INSERT INTO sales
 (item_id, consignor_id, selling_price, sale_date, shop_commission, consignor_payout)
 VALUES
 (2, 1, 400.00, '2026-11-20', 40.00, 360.00),
 (3, 2, 350.00, '2026-11-22', 52.50, 297.50);
 
--- 5. Monthly Payouts
+
 INSERT INTO payouts
 (consignor_id, payout_month, total_sales, total_commission, total_payout, payout_status)
 VALUES
