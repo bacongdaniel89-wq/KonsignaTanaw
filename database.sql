@@ -93,14 +93,18 @@ INSERT INTO users (full_name, email, password_hash, role) VALUES
 ('Maria Santos', 'maria@example.com',
 '$2y$12$Z1P0ot1FEbX4VkETOJdifecFiqgFNNC6Ff.MPW2cNGWFRpjq0y7Hu', 'consignor'),
 ('Pedro Reyes', 'pedro@example.com',
-'$2y$12$Z1P0ot1FEbX4VkETOJdifecFiqgFNNC6Ff.MPW2cNGWFRpjq0y7Hu', 'consignor');
+'$2y$12$Z1P0ot1FEbX4VkETOJdifecFiqgFNNC6Ff.MPW2cNGWFRpjq0y7Hu', 'consignor'),
+('Demo Staff', 'staff@konsignatanaw.com',
+'$2y$10$jHVBms5w9HK4ZiDBK7MtOu.i5jfeEk5UwsatLphnvP9IeW2hzCU5S', 'shop_staff'),
+('Demo Consignor', 'consignor@konsignatanaw.com',
+'$2y$10$WPVpRL9Sy5V7h4vTIvIEcO3ab1z8UGQTRe7EpheR5atmXq.3lfNVi', 'consignor');
 
 
 INSERT INTO consignors (user_id, contact_number, commission_rate) VALUES
 (2, '09171234567', 10.00),
 (3, '09181234567', 15.00),
-(4, '09191234567', 10.00);
-
+(4, '09191234567', 10.00),
+(6, '09000000000', 10.00);
 
 INSERT INTO consigned_items
 (consignor_id, item_name, description, category, price, date_received, status)

@@ -119,11 +119,12 @@ if ($method === 'PUT') {
     $pdo = db();
 
     $stmt = $pdo->prepare(
-        'SELECT id FROM consigned_items WHERE id = ?'
+        'SELECT id, status FROM consigned_items WHERE id = ?'
     );
     $stmt->execute([$id]);
+    $existingItem = $stmt->fetch();
 
-    if (!$stmt->fetch()) {
+    if (!$existingItem) {
         json_out(['error' => 'Consigned item not found'], 404);
     }
 
@@ -148,10 +149,31 @@ if ($method === 'PUT') {
 
     $description = $data['description'] ?? null;
     $category = $data['category'] ?? null;
-    $status = $data['status'] ?? 'available';
+    $status = $data['status'] ?? $existingItem['status'];
 
     if (!in_array($status, ['available', 'sold', 'returned'], true)) {
         json_out(['error' => 'Invalid item status'], 422);
+    }
+
+    // Check if this item already has a sale record
+    $stmt = $pdo->prepare(
+        'SELECT COUNT(*) FROM sales WHERE item_id = ?'
+    );
+    $stmt->execute([$id]);
+    $salesCount = (int)$stmt->fetchColumn();
+
+    // Sales must be recorded through sales.php
+    if ($salesCount === 0 && $status === 'sold') {
+        json_out([
+            'error' => 'Cannot set item to sold without a sale record. Record the sale first.'
+        ], 409);
+    }
+
+    // An item with an existing sale must remain sold
+    if ($salesCount > 0 && $status !== 'sold') {
+        json_out([
+            'error' => 'Cannot change the status of an item with an existing sale'
+        ], 409);
     }
 
     if ($description !== null && !is_string($description)) {
@@ -190,7 +212,6 @@ if ($method === 'PUT') {
         'id' => $id
     ]);
 }
-
 
 if ($method === 'DELETE') {
 
@@ -239,5 +260,3 @@ if ($method === 'DELETE') {
 
 header('Allow: GET, POST, PUT, DELETE');
 json_out(['error' => 'Method not allowed'], 405);
-
-

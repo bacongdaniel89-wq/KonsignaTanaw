@@ -38,6 +38,9 @@ if ($method === 'GET') {
 }
 
 if ($method === 'POST') {
+    // Only shop staff can record sales
+    require_role('shop_staff');
+
     $data = json_in();
 
     $itemId = filter_var($data['item_id'] ?? null, FILTER_VALIDATE_INT);
@@ -125,8 +128,6 @@ if ($method === 'POST') {
         throw $e;
     }
 }
-
-
 
 // PUT: Update an existing sale
 if ($method === 'PUT') {
@@ -281,6 +282,3 @@ if ($method === 'DELETE') {
 
 header('Allow: GET, POST, PUT, DELETE');
 json_out(['error' => 'Method not allowed'], 405);
-
-
-
