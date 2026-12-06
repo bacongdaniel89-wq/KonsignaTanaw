@@ -112,7 +112,7 @@ These calculations and restrictions are checked in PHP to prevent users from cha
 
 | `payouts.php` | GET, POST, PUT | View and manage payouts |
 
-| `health.php` | GET | Check API and database connection |
+| `system_status.php` | GET | Check API and database connection |
 
 
 
