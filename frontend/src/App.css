@@ -736,3 +736,58 @@ td strong {
   font-size: 13px;
   cursor: pointer;
 }
+
+
+
+
+.demo-accounts {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid #dce9df;
+  border-radius: 12px;
+  background: #f7faf7;
+}
+
+.demo-accounts h3 {
+  margin: 0 0 14px;
+  color: #236b50;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+}
+
+.demo-accounts > div {
+  padding: 10px 0;
+  border-top: 1px solid #e5ece6;
+}
+
+.demo-accounts strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #34483b;
+  font-size: 12px;
+}
+
+.demo-accounts p {
+  margin: 4px 0;
+  color: #647168;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+
+/* Show user information and logout button on mobile */
+@media (max-width: 700px) {
+  .sidebar-bottom {
+    display: block;
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+
+  .user-mini {
+    padding-bottom: 12px;
+  }
+
+  .logout-button {
+    display: block;
+  }
+}
